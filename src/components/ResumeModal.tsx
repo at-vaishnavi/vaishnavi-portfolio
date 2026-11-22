@@ -51,7 +51,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
 
       // Start the resume download after EmailJS accepts the request.
       const link = document.createElement("a");
-      link.href = "/VAISHNAVI.pdf";
+      link.href = "/VAISHNAVI_V.pdf";
       link.download = "Vaishnavi_V_Resume.pdf";
       document.body.appendChild(link);
       link.click();
