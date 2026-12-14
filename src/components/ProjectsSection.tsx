@@ -82,7 +82,9 @@ const ProjectsSection = () => {
   (repo) =>
     !repo.fork &&
     !repo.archived &&
-    repo.name.toLowerCase() !== "at-vaishnavi"
+    !["at-vaishnavi", "vaishnavi-portfolio"].includes(
+      repo.name.toLowerCase()
+    )
 );
 
         const featuredNames = new Set(
