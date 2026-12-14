@@ -1,34 +1,47 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code, Globe, Database, Wrench, Network, Award } from "lucide-react";
+import {
+  Code,
+  Globe,
+  Database,
+  Wrench,
+  Network,
+  Award,
+  BarChart3,
+} from "lucide-react";
 
 const skillCategories = [
   {
     title: "Programming Languages",
     icon: Code,
-    skills: ["Java", "Python"],
+    skills: ["Java", "Python", "JavaScript", "SQL"],
   },
   {
-    title: "Frontend",
+    title: "Frontend Development",
     icon: Globe,
     skills: ["HTML5", "CSS3", "React.js", "AngularJS"],
   },
   {
-    title: "Databases",
+    title: "Database Technologies",
     icon: Database,
-    skills: ["SQL"],
+    skills: ["SQL", "SQLite"],
   },
   {
-    title: "Tools",
+    title: "Data Analytics",
+    icon: BarChart3,
+    skills: ["Microsoft Excel", "Pivot Tables", "Power BI"],
+  },
+  {
+    title: "Tools & Platforms",
     icon: Wrench,
-    skills: ["GitHub", "VS Code", "Canva","Netlify"],
+    skills: ["GitHub", "VS Code", "Netlify", "Canva", "Docker (Basics)"],
   },
   {
-    title: "Core Fundamentals",
+    title: "Computer Science Fundamentals",
     icon: Network,
     skills: [
-      "OOP",
+      "Object-Oriented Programming",
       "DBMS",
       "Operating Systems",
       "Computer Networks",
@@ -57,7 +70,10 @@ const certifications = [
 
 const SkillsSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, {
+    once: true,
+    margin: "-100px",
+  });
 
   return (
     <section id="skills" className="py-24 px-6">
@@ -68,30 +84,47 @@ const SkillsSection = () => {
           transition={{ duration: 0.6 }}
           className="section-heading text-center"
         >
-          Skills
+          Skills & Technologies
         </motion.h2>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-center text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed"
+        >
+          Technologies and tools I work with across software
+          development, frontend engineering, databases, and data analytics.
+        </motion.p>
+
+        {/* Skills Categories */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {skillCategories.map((category, index) => (
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-              className="glass-panel-hover p-6"
+              transition={{
+                duration: 0.5,
+                delay: 0.1 + index * 0.1,
+              }}
+              className="glass-panel-hover p-6 group"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/20">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="p-3 rounded-xl bg-primary/20 group-hover:bg-primary/30 transition-colors">
                   <category.icon className="h-5 w-5 text-primary" />
                 </div>
-                <h3 className="font-semibold">{category.title}</h3>
+
+                <h3 className="font-semibold text-base">
+                  {category.title}
+                </h3>
               </div>
+
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 text-sm bg-secondary/50 text-foreground rounded-lg border border-border/50 hover:border-primary/50 transition-colors"
+                    className="px-3 py-2 text-sm bg-secondary/50 text-foreground rounded-lg border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all"
                   >
                     {skill}
                   </span>
@@ -107,21 +140,36 @@ const SkillsSection = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <h3 className="text-2xl font-semibold mb-6 text-center flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-3 mb-8">
             <Award className="h-6 w-6 text-primary" />
-            Certifications
-          </h3>
-          <div className="grid md:grid-cols-3 gap-4">
+            <h3 className="text-2xl font-semibold">
+              Certifications
+            </h3>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {certifications.map((cert, index) => (
               <motion.div
                 key={cert.name}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                className="glass-panel p-5 text-center"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.6 + index * 0.1,
+                }}
+                className="glass-panel p-5 text-center hover:border-primary/40 transition-colors"
               >
-                <h4 className="font-medium mb-1">{cert.name}</h4>
-                <p className="text-sm text-muted-foreground">{cert.issuer}</p>
+                <div className="p-3 rounded-xl bg-primary/10 w-fit mx-auto mb-4">
+                  <Award className="h-5 w-5 text-primary" />
+                </div>
+
+                <h4 className="font-medium mb-2">
+                  {cert.name}
+                </h4>
+
+                <p className="text-sm text-muted-foreground">
+                  {cert.issuer}
+                </p>
               </motion.div>
             ))}
           </div>
