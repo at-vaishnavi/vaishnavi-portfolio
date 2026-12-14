@@ -78,9 +78,12 @@ const ProjectsSection = () => {
 
         const repositories: GitHubRepo[] = await response.json();
 
-        const validRepositories = repositories.filter(
-          (repo) => !repo.fork && !repo.archived
-        );
+       const validRepositories = repositories.filter(
+  (repo) =>
+    !repo.fork &&
+    !repo.archived &&
+    repo.name.toLowerCase() !== "at-vaishnavi"
+);
 
         const featuredNames = new Set(
           featuredProjects.map((project) =>
