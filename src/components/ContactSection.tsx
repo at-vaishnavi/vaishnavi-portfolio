@@ -79,7 +79,7 @@ const ContactSection = () => {
     {
       name: "LinkedIn",
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/at-vaishnavi1104",
+      href: "https://www.linkedin.com/in/at-vaishnaviv/",
       label: "linkedin.com/in/at-vaishnavi1104",
     },
     {
